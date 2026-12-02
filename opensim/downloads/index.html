@@ -41,9 +41,10 @@ contains_social_buttons: false
     <section class="wrapper anchor" id="dll">
       <h1>Gloebit dll files for OpenSim 0.9.3 (.NET 8)</h1>
       <p>OpenSim 0.9.3 moved to .NET 8.  These builds restore Gloebit Money Module support on 0.9.3 and later.  Download the dll which matches or is closest to the version of OpenSim you are running, for your operating system.</p>
-      <p>Build 89 is a security update; all grids should upgrade.  See the <a href="/blog/Gloebit-Money-Module-Build-89-Security-Update/">announcement blog post</a> for details.  If you run OpenSim master, use the weekly <a href="https://github.com/gloebit/opensim-moneymodule-gloebit/releases/tag/opensim-master-weekly">opensim-master-weekly</a> pre-release instead.</p>
+      <p><b>Which DLL?</b> Type <code>show version</code> in the OpenSim console.  If it says <b>OpenSim 0.9.3.0 Nessie Release</b>, use the 0.9.3.0 DLL.  If it says <b>OpenSim 0.9.3.1 Nessie Dev</b> (any OpenSim built from git master since November 2024, even in a folder named for 0.9.3.0), use the 0.9.3.1 Dev DLL; if it doesn't load, update OpenSim or use the weekly <a href="https://github.com/gloebit/opensim-moneymodule-gloebit/releases/tag/opensim-master-weekly">opensim-master-weekly</a> pre-release.  Since build 92, Gloebit logs an error at startup if parts of the DLL can't run on your OpenSim, and a warning if it was built for a different OpenSim version.</p>
+      <p>Build 92 is the current release and includes the build 89 security update (see the <a href="/blog/Gloebit-Money-Module-Build-89-Security-Update/">announcement</a>); all grids should upgrade.</p>
 
-      {% capture my_include %}{% include Gloebit-dll-table-b89.md %}{% endcapture %}
+      {% capture my_include %}{% include Gloebit-dll-table-b92.md %}{% endcapture %}
       {{ my_include | markdownify }}
 
     </section>
@@ -71,6 +72,24 @@ contains_social_buttons: false
       <h1>Change Log</h1>
       <p>Updates to GMM since open beta launch in January 2017</p>
 
+      <h2>Build 92 on 2026-11-24</h2>
+      <ul>
+        <li><code>GLBCallbackBaseURI</code> now works in production: set it when your sim is reached at a different public URL than its region server URL, e.g. behind a reverse proxy that serves HTTPS without the port.  It's used for the return address after authorizing, purchase callbacks, and the in-viewer currency address.  See the <a href="/opensim/configuration-instructions/">configuration instructions</a>.  If your config still has a <code>GLBCallbackBaseURI</code> line from testing, remove it unless it's your sim's public URL.</li>
+        <li>Startup compatibility check: Gloebit logs an error if parts of the DLL can't run on your OpenSim (for example, a DLL built for a different OpenSim version), and a warning if the version it was built for differs.</li>
+      </ul>
+      <br />
+      <h2>Build 91 on 2026-11-24</h2>
+      <ul>
+        <li>Database errors no longer crash the region: errors during login-time processing and Gloebit's web callbacks are logged instead, and a failed database read can no longer unlink a user's Gloebit account.</li>
+        <li>DLLs for OpenSim master are now named for the version it reports (e.g. 0.9.3.1Dev) with the OpenSim commit they were built against, and the old 0.9.3.1Dev build (which only matched OpenSim builds from before August 2025) is retired.</li>
+        <li>SQLite setup is documented: give Gloebit its own database file.  See the <a href="/opensim/configuration-instructions/">configuration instructions</a>.</li>
+      </ul>
+      <br />
+      <h2>Build 90 on 2026-10-23</h2>
+      <ul>
+        <li>Purchase callbacks: a payer who has left the region before a purchase settles no longer causes an error, and a failure while sending a purchase's status message no longer affects the purchase's result.</li>
+      </ul>
+      <br />
       <h2>Build 89 on 2026-10-21</h2>
       <ul>
         <li>Security update (module 0.6.0): fixes two vulnerabilities, in how the module checks the transaction callbacks it receives from Gloebit and in the flow that links an avatar to a Gloebit account.  All grids should upgrade.  Thanks to the Admin at Kurtopia Grid for reporting these responsibly, sending a patch, and testing the fix.</li>

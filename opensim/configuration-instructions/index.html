@@ -178,6 +178,19 @@ GLBEnabledOnlyInRegions = 7aeedb84-90e3-4042-92ce-f93bce4f14a3 6aeedb84-90e3-404
 ;GLBSpecificConnectionString = "Server=localhost;Database=opensim;User Id=opensim; password=***;"
 {% endhighlight %}
         </li>
+        <li><b>Behind a reverse proxy:</b> Tell Gloebit your sim's public URL (build 92 and later)
+          <ul>
+            <li>By default Gloebit uses the region's server URL (<i>http://&lt;ExternalHostName&gt;:&lt;port&gt;/</i>) as the address users return to after authorizing, for the callbacks Gloebit makes to settle purchases, and as the currency address viewers get.  If the internet reaches your sim at a different URL, for example a proxy serving HTTPS without the port, add this to the <i>[Gloebit]</i> section of Gloebit.ini and restart:</li>
+          </ul>
+{% highlight ini %}
+GLBCallbackBaseURI = "https://sim.example.com/"
+{% endhighlight %}
+          <ul>
+            <li>Give only a scheme, host and optional port.  A path prefix isn't supported: the URL must reach the sim's HTTP server at its root (the <i>/gloebit/</i> paths and the viewer's currency requests at <i>/</i>), or authorizations and purchases will fail.</li>
+            <li>Gloebit's servers refuse callbacks to localhost and private addresses, so this must be a public address.</li>
+            <li>It applies to every region on the sim.  At startup the console logs the URL Gloebit is using.</li>
+          </ul>
+        </li>
         <li><b>Using SQLite:</b> Give Gloebit its own database file
           <ul>
             <li>By default Gloebit stores its tables in the <i>DatabaseService</i> database, which for SQLite is the same <i>OpenSim.db</i> file the region writes to.  SQLite allows only one writer per file at a time, so the two can collide with a "database is locked" error.  A separate file reduces that contention (Gloebit's own tables still share their file).  Add these lines to the <i>[Gloebit]</i> section of Gloebit.ini, replacing any existing <i>GLBSpecific</i> lines, and restart:</li>
