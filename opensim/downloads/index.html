@@ -42,9 +42,9 @@ contains_social_buttons: false
       <h1>Gloebit dll files for OpenSim 0.9.3 (.NET 8)</h1>
       <p>OpenSim 0.9.3 moved to .NET 8.  These builds restore Gloebit Money Module support on 0.9.3 and later.  Download the dll which matches or is closest to the version of OpenSim you are running, for your operating system.</p>
       <p><b>Which DLL?</b> Type <code>show version</code> in the OpenSim console.  If it says <b>OpenSim 0.9.3.0 Nessie Release</b>, use the 0.9.3.0 DLL.  If it says <b>OpenSim 0.9.3.1 Nessie Dev</b> (any OpenSim built from git master since November 2024, even in a folder named for 0.9.3.0), use the 0.9.3.1 Dev DLL; if it doesn't load, update OpenSim or use the weekly <a href="https://github.com/gloebit/opensim-moneymodule-gloebit/releases/tag/opensim-master-weekly">opensim-master-weekly</a> pre-release.  Since build 92, Gloebit logs an error at startup if parts of the DLL can't run on your OpenSim, and a warning if it was built for a different OpenSim version.</p>
-      <p>Build 92 is the current release and includes the build 89 security update (see the <a href="/blog/Gloebit-Money-Module-Build-89-Security-Update/">announcement</a>); all grids should upgrade.</p>
+      <p>Build 93 is the current release and includes the build 89 security update (see the <a href="/blog/Gloebit-Money-Module-Build-89-Security-Update/">announcement</a>); all grids should upgrade.</p>
 
-      {% capture my_include %}{% include Gloebit-dll-table-b92.md %}{% endcapture %}
+      {% capture my_include %}{% include Gloebit-dll-table-b93.md %}{% endcapture %}
       {{ my_include | markdownify }}
 
     </section>
@@ -72,6 +72,12 @@ contains_social_buttons: false
       <h1>Change Log</h1>
       <p>Updates to GMM since open beta launch in January 2017</p>
 
+      <h2>Build 93 on 2026-12-03</h2>
+      <ul>
+        <li>Startup report (on by default): when each region starts, the module sends Gloebit a short report, signed with your <code>GLBSecret</code>: your app key, the region's id and name, your grid's name and nick, the module version, OpenSim's <code>show version</code> text, and the time sent.  Nothing about your users or their transactions.  It runs in the background, gives up after 5 seconds, and never affects the region.  To turn it off, add <code>GLBReportStartup = false</code> to the <code>[Gloebit]</code> section of your config.</li>
+        <li>The module now identifies itself with its exact build (e.g. <code>0.6.0+build-93</code>) and reports the version of the OpenSim actually running.</li>
+      </ul>
+      <br />
       <h2>Build 92 on 2026-11-24</h2>
       <ul>
         <li><code>GLBCallbackBaseURI</code> now works in production: set it when your sim is reached at a different public URL than its region server URL, e.g. behind a reverse proxy that serves HTTPS without the port.  It's used for the return address after authorizing, purchase callbacks, and the in-viewer currency address.  See the <a href="/opensim/configuration-instructions/">configuration instructions</a>.  If your config still has a <code>GLBCallbackBaseURI</code> line from testing, remove it unless it's your sim's public URL.</li>
